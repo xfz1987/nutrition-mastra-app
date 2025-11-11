@@ -1,0 +1,15 @@
+# Cloudflare Worker 配置文件
+name = "nutrition-mastra-worker"
+main = "src/worker.ts"
+compatibility_date = "2024-09-23"
+compatibility_flags = [ "nodejs_compat" ]
+
+# 环境变量配置（非敏感信息）
+# 注意：API Key 等敏感信息请通过 `wrangler secret put OPENAI_API_KEY` 设置
+[vars]
+USE_AGENT_FOR_ANALYSIS = "false"
+
+# 如需绑定自定义域名，取消注释并修改以下配置：
+routes = [
+  { pattern = "api2.yideng.shop/*", zone_name = "yideng.shop" }
+]

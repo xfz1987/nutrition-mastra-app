@@ -1,0 +1,10 @@
+# 开发环境变量配置示例
+# 将此文件复制为 .dev.vars 并填入实际的 API Key
+
+OPENAI_API_KEY=your_openai_api_key_here
+
+# ⚙️ Workflow 配置
+# 健康分析模式开关
+# true: 使用 nutrition-agent 进行 AI 智能分析（更灵活，但速度较慢）
+# false: 使用直接计算模式（速度快，结果精确）
+USE_AGENT_FOR_ANALYSIS=false
