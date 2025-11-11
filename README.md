@@ -2,6 +2,10 @@
 
 基于 Mastra 框架的智能营养健康分析系统，提供个性化的健康评估、饮食建议和运动方案。支持部署到 Cloudflare Workers，提供高性能的 API 服务。
 
+## Workflow
+
+![](./readImgs/workflow.png)
+
 ## 功能特性
 
 - **健康状态分析**：基于性别、年龄、身高、体重进行科学的健康评估
@@ -106,15 +110,16 @@ GET /health
 ```
 
 **响应示例**：
+
 ```json
 {
-  "success": true,
-  "message": "Nutrition Mastra API is running",
-  "version": "1.0.0",
-  "endpoints": {
-    "analyze": "POST /api/analyze",
-    "health": "GET /health"
-  }
+	"success": true,
+	"message": "Nutrition Mastra API is running",
+	"version": "1.0.0",
+	"endpoints": {
+		"analyze": "POST /api/analyze",
+		"health": "GET /health"
+	}
 }
 ```
 
@@ -125,16 +130,18 @@ POST /api/analyze
 ```
 
 **请求体**：
+
 ```json
 {
-  "gender": "男",      // "男" 或 "女"
-  "age": 25,          // 1-120
-  "height": 175,      // 50-250 (厘米)
-  "weight": 70        // 10-300 (公斤)
+	"gender": "男", // "男" 或 "女"
+	"age": 25, // 1-120
+	"height": 175, // 50-250 (厘米)
+	"weight": 70 // 10-300 (公斤)
 }
 ```
 
 **响应示例**：
+
 ```json
 {
   "success": true,
@@ -200,12 +207,12 @@ USE_AGENT_FOR_ANALYSIS = "false"  # false: 快速计算, true: AI 分析
 
 **两种模式对比**：
 
-| 特性 | 快速计算 | AI 分析 |
-|------|---------|---------|
-| 速度 | 快 (< 100ms) | 慢 (1-3s) |
-| 成本 | 极低 | 较高 |
-| 准确性 | 基于标准公式 | AI 智能判断 |
-| 建议质量 | 标准化 | 个性化 |
+| 特性     | 快速计算     | AI 分析     |
+| -------- | ------------ | ----------- |
+| 速度     | 快 (< 100ms) | 慢 (1-3s)   |
+| 成本     | 极低         | 较高        |
+| 准确性   | 基于标准公式 | AI 智能判断 |
+| 建议质量 | 标准化       | 个性化      |
 
 推荐生产环境使用**快速计算模式**以降低成本和延迟。
 
